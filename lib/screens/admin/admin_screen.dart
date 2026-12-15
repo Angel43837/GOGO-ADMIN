@@ -1252,7 +1252,7 @@ class _AdminScreenState extends State<AdminScreen> {
       ),
       (
         Icons.how_to_reg_outlined,
-        'Lista de espera',
+        'White list',
         'Personas apuntadas para acceso anticipado',
         0,
         () => context.push('/admin/whitelist'),

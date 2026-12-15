@@ -1,4 +1,4 @@
-// Lista de espera ("white list") de GOGO: personas que se apuntaron desde
+// White list de GOGO: personas que se apuntaron desde
 // la página web (/registro/white-list) para tener acceso anticipado.
 // Lee la tabla public.user_whitelist. Solo Admin puede leerla (RLS:
 // policy user_whitelist_select_admin, is_admin()).
@@ -75,7 +75,7 @@ class _AdminWhitelistScreenState extends State<AdminWhitelistScreen> {
     return Scaffold(
       backgroundColor: AdminColors.bg,
       appBar: AppBar(
-        title: Text('Lista de espera (${_rows.length})'),
+        title: Text('White list (${_rows.length})'),
         actions: [
           IconButton(
             tooltip: 'Copiar correos',
