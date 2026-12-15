@@ -61,6 +61,53 @@ class _AdminWhitelistScreenState extends State<AdminWhitelistScreen> {
     return '${p(d.day)}/${p(d.month)}/${d.year} ${p(d.hour)}:${p(d.minute)}';
   }
 
+  void _verFicha(Map<String, dynamic> r) {
+    final filas = <(String, dynamic)>[
+      ('Nombre', r['full_name']),
+      ('Correo', r['email']),
+      ('Teléfono', r['phone']),
+      ('Zona', r['zona']),
+      ('Plataforma', r['platform']),
+      ('Aceptó privacidad', _fecha(r['privacy_accepted_at'])),
+      ('Se apuntó', _fecha(r['created_at'])),
+    ];
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AdminColors.surface,
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (etiqueta, valor) in filas)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    '$etiqueta: ${valor ?? '—'}',
+                    style: const TextStyle(color: Colors.white, fontSize: 15),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  icon: const Icon(Icons.copy_outlined),
+                  label: const Text('Copiar correo'),
+                  onPressed: () {
+                    Clipboard.setData(ClipboardData(text: '${r['email']}'));
+                    Navigator.pop(context);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   void _copiarCorreos() {
     final correos = _visibles.map((r) => r['email']).join('\n');
     Clipboard.setData(ClipboardData(text: correos));
@@ -146,6 +193,7 @@ class _AdminWhitelistScreenState extends State<AdminWhitelistScreen> {
         final r = visibles[i];
         final telefono = r['phone'] as String?;
         return ListTile(
+          onTap: () => _verFicha(r),
           title: Text('${r['full_name']}'),
           subtitle: Text(
             [
