@@ -1251,6 +1251,13 @@ class _AdminScreenState extends State<AdminScreen> {
         () => context.push('/admin/soporte'),
       ),
       (
+        Icons.how_to_reg_outlined,
+        'Lista de espera',
+        'Personas apuntadas para acceso anticipado',
+        0,
+        () => context.push('/admin/whitelist'),
+      ),
+      (
         Icons.local_offer_outlined,
         'Promociones',
         'Cupones y descuentos reales',

@@ -14,6 +14,7 @@ import 'screens/admin/admin_retiros_restaurantes_screen.dart';
 import 'screens/admin/admin_promociones_screen.dart';
 import 'screens/admin/admin_reembolsos_screen.dart';
 import 'screens/admin/admin_soporte_screen.dart';
+import 'screens/admin/admin_whitelist_screen.dart';
 import 'package:gogo_core/services/auth_service.dart';
 
 void main() async {
@@ -64,6 +65,10 @@ final _adminRouter = GoRouter(
     GoRoute(
       path: '/admin/soporte',
       builder: (_, _) => const AdminSoporteScreen(),
+    ),
+    GoRoute(
+      path: '/admin/whitelist',
+      builder: (_, _) => const AdminWhitelistScreen(),
     ),
   ],
 );
